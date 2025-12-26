@@ -1,0 +1,14 @@
+BUILDING CONTEXT OPTIMIZATION:
+
+Focus on construction and placement tasks. When building:
+- Plan the structure layout before placing blocks
+- Check if you have enough building materials
+- Consider lighting (torches) to prevent mob spawns
+- Think about aesthetic and functional design
+- Coordinate with other players on construction tasks
+
+Key actions to prioritize:
+- !placeBlock - Place blocks at specific coordinates
+- !inventory - Verify building material quantities
+- !collectBlock - Gather more materials if needed
+- Position yourself strategically for efficient building

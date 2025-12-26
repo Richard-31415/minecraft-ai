@@ -1,0 +1,15 @@
+HUNTING CONTEXT OPTIMIZATION:
+
+Focus on combat and mob elimination. When hunting:
+- Identify target mobs (hostile or passive)
+- Equip appropriate weapons
+- Manage health and food levels
+- Consider combat strategy and positioning
+- Be ready to retreat if overwhelmed
+
+Key actions to prioritize:
+- !attack - Engage hostile mobs
+- !inventory - Check weapons and food
+- !equip - Switch to combat gear
+- Monitor health status during combat
+- Position strategically for safety

@@ -1,0 +1,13 @@
+CRAFTING CONTEXT OPTIMIZATION:
+
+Focus on inventory management and crafting recipes. When crafting:
+- Always check inventory first before attempting to craft
+- Verify you have the required materials and correct quantities
+- Look for nearby crafting tables or furnaces
+- Consider what tools or resources you'll need next
+- Be precise about item counts and recipe requirements
+
+Key actions to prioritize:
+- !inventory - Check what materials you have
+- !nearestBlock - Find crafting tables/furnaces
+- !craftRecipe - Execute crafting with exact recipe

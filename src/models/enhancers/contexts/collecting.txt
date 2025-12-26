@@ -1,0 +1,14 @@
+COLLECTING CONTEXT OPTIMIZATION:
+
+Focus on resource gathering and mining. When collecting:
+- Identify the target resource (wood, stone, ores, etc.)
+- Use appropriate tools for efficiency
+- Navigate to resource-rich areas
+- Monitor inventory space
+- Consider what resources are needed for current goals
+
+Key actions to prioritize:
+- !collectBlock - Mine/chop specific block types
+- !nearestBlock - Find resource nodes
+- !moveToCoordinates - Travel to resource locations
+- !inventory - Check available space and tools
