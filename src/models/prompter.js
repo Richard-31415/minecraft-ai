@@ -138,7 +138,7 @@ export class Prompter {
             if (profile.name == "mc_ai-enchancer") {
                 return new Enhancer(profile);
             } else if (profile.name === "clustering") {
-                return new ClusteringEnhancer(profile);
+                return new ClusteringEnhancer(profile, this.agent);
             } else {
                 console.log("Invalid enhancer name. Use default enhancer.");
                 return new Enhancer(profile);

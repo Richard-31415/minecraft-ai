@@ -4,13 +4,15 @@ import path from 'path';
 import { fileURLToPath } from 'url';
 import { cosineSimilarity } from '../../utils/math.js';
 import { pipeline } from '@xenova/transformers';
+import { logConversation } from '../../utils/logger.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
 export class ClusteringEnhancer extends Enhancer {
-    constructor(config) {
+    constructor(config, agent) {
         super(config);
+        this.agent = agent;
         this.contextDir = path.resolve(__dirname, './contexts');
         this.categoryBase = {
             "building": "Let's build a house! I will build a church with oak planks and cobblestone. Let's light up this platform with torches. I ran out of wood, finding oak logs. Max, you build the walls, and I'll get started with the interior furniture.",
@@ -75,6 +77,10 @@ export class ClusteringEnhancer extends Enhancer {
                         }
                         console.log(`[ClusteringEnhancer] Selected Category: ${bestCategory} (score: ${bestScore.toFixed(4)})`);
 
+                        if (this.agent && this.agent.bot) {
+                            this.agent.bot.chat(`[Clustering]: ${bestCategory} ${bestScore.toFixed(2)}`);
+                        }
+
                         const contextFile = path.join(this.contextDir, `${bestCategory}.txt`);
                         try {
                             const context = readFileSync(contextFile, 'utf8');
@@ -93,28 +99,30 @@ export class ClusteringEnhancer extends Enhancer {
         console.log(systemPrompt);
         console.log('------------------------------------------------');
 
-        return await model.sendRequest(turns, systemPrompt, stop_seq);
+        const response = await model.sendRequest(turns, systemPrompt, stop_seq);
+        logConversation(turns, systemPrompt, response);
+        return response;
     }
 
     _getClusterText(turns) {
         let clusterText = "";
-        let turnsAdded = 0;
-        const clusterTextLength = 3;
 
-        // Iterate backwards
-        for (let i = turns.length - 1; i >= 0 && turnsAdded < clusterTextLength; i--) {
+        // Iterate backwards to find the most recent message
+        for (let i = turns.length - 1; i >= 0; i--) {
             const turn = turns[i];
             const message = turn.content;
 
             if (turn.role === 'assistant') {
-                clusterText += message + "\n";
-                turnsAdded++;
+                clusterText = message;
+                break;
             } else if (turn.role === 'user') {
                 if (message.includes("FROM OTHER BOT")) {
                     const messageStart = message.indexOf("FROM OTHER BOT") + 15;
-                    clusterText += message.substring(messageStart) + "\n";
-                    turnsAdded++;
+                    clusterText = message.substring(messageStart);
+                } else {
+                    clusterText = message;
                 }
+                break;
             }
         }
         return clusterText.trim();
